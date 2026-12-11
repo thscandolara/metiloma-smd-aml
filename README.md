@@ -26,6 +26,11 @@ A parte de metilação (QC, filtros, limma, DMRcate, agrupamentos) não depende 
 - `graficos_maf.R` — maftools nos 10 genes do painel (93 pacientes, variantes codificantes). Testes entre grupos com o denominador completo (pacientes sem variante incluídos). `Rscript graficos_maf.R 74` refaz tudo sem o paciente 74 (análise de sensibilidade).
 - `traducao_maftools.R` — figuras em português: classes de variante renomeadas e textos fixos do maftools traduzidos (só rótulos; nenhum cálculo é alterado).
 
+## Versões atuais (dez/2026)
+- `metiloma_v5/analise_metiloma.qmd`: pipeline atual do metiloma (gera tese em PT e artigo em EN pelo parâmetro `idioma`). Amostras 12 e 26 mantidas; QC sesame nos dados brutos; filtros (amostra < 80% de detecção, sonda > 5% de falha, SNP/CH, X/Y); limma com chip como covariável; DMRcate; KnowYourCG; regiões (Illumina + GENCODE v49); consenso (euclidiana + ward.D2, 5.000 sítios de maior MAD, k = 3); EpiDISH; SVD no estilo ChAMP; enriquecimento GO/KEGG (missMethyl); cruzamento com o painel NGS. `analise_metiloma.R` é o mesmo código (knitr::purl). `vm/` tem os scripts para rodar na máquina virtual (lá o qmd se chama `analise_metiloma_v4.qmd`; o conteúdo é o mesmo, só mudam os caminhos).
+- `painel_ngs/analise_painel_ngs.qmd` (e `.R`): análise atual do painel (10 genes, 93 pacientes; variantes codificantes + Splice_Site; VAF ≥ 2% e ≥ 10 leituras alternativas). Substitui `graficos_maf.R` + `traducao_maftools.R`, que ficam só como histórico.
+- `analysis.qmd` (raiz) é a versão anterior do metiloma, mantida como histórico.
+
 ## Estrutura do repositório
 - `analysis.qmd` — pipeline narrado (Quarto)
 - `METHODS.md` — decisões metodológicas e justificativas com referências
