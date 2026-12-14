@@ -241,3 +241,13 @@ Na pasta da VM: `Rscript retomar_caracterizacao_v3.R` (usa `intermediarios/01_ma
 - Causa provável: GO e KEGG rodavam com `bplapply` (MulticoreParam, fork), e o `gometh`/`gsameth` consulta o GO.db/org.Hs.eg.db (SQLite), que não é seguro em processos criados por fork. Não confirmado pelo `dmesg`.
 - **Mudança:** GO e KEGG passam a rodar **em série** (`map`); o KnowYourCG continua em paralelo (como no `kycg-dmps`, que rodou). Mesmo cálculo e mesmo resultado; só o tempo muda (na v4, em série, levou ~2 h).
 - Retomada sem repetir as etapas anteriores: `05_VM/PARA_VM_v4/retomar_enriquecimento.R` (executa os chunks `setup`, `enriquecimento` e `sessao` do próprio qmd, com `intermediarios/01_matriz_filtrada.rds` e as listas `12_*` já gravadas). Não gera o HTML: para o HTML, é preciso um render completo.
+- Pasta `results/` (14/12/2026): o setup sempre a cria, mas ela só seria usada se o `sdfs_betas.rds` não existisse (e salvaria em `results/`, não em `params$rds`). Decisão da pesquisadora: deixar como está.
+
+## Painel NGS: versão oficial (14/12/2026)
+- O `analise_painel_ngs.qmd` de 03/12 foi perdido no OneDrive (dez/2026) e **reconstruído em 08/12** a partir deste arquivo, do `graficos_maf.R` e do `cohort.maf`. **Decisão da pesquisadora: a versão reconstruída é a oficial e a única mantida**; a de 03/12 (recuperada do histórico) foi para a Lixeira.
+- Mesmos critérios de 03/12 (10 genes; codificantes + Splice_Site; VAF ≥ 2% e ≥ 10 leituras alternativas; denominador 93). Conferido tabela por tabela contra a versão de 03/12: **mesmos números** em Fisher (3 grupos e SMD × LMA-s), frequência por gene e grupo, hotspots, mafCompare, oncodrive, enriquecimento clínico e resumos do maftools (só muda a ordem de linhas/colunas em algumas).
+- Diferenças só de apresentação:
+  - lollipops: `F05-lollipop-*` e `F06-lollipop-smd-vs-lma-*` (antes `L-*` e `L2-*`);
+  - `T_TET2_N312D_sinalizada.csv`: lista as variantes (antes resumia por paciente);
+  - `T_mutacoes_por_paciente.csv`: traz mais estatísticas (dp, quartis, genes mutados).
+- Local: `04_Painel_NGS_MAF/` (qmd, R, HTML, `resultados_painel_ngs/`); cópia fora do OneDrive em `~/Documents/Backup_painel_NGS_14-12/`; código no GitHub (`painel_ngs/`).
