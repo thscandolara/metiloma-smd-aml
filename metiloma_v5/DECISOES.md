@@ -235,3 +235,9 @@ Na pasta da VM: `Rscript retomar_caracterizacao_v3.R` (usa `intermediarios/01_ma
   - KYCG em dot plot por lista com FDR < 0,05.
 - VM: as rodadas pt e en rodam **ao mesmo tempo**, cada uma com metade dos núcleos menos 1 (variável `NUCLEOS`; a en roda numa cópia temporária do qmd). Isso muda só o tempo, não os resultados. O ConsensusClusterPlus não tem opção de paralelizar.
 - Script R puro (`analise_metiloma.R`) gerado do qmd com `knitr::purl`: é o mesmo código, só para leitura e execução linha a linha. Ao mudar o qmd, gerar de novo.
+
+## Enriquecimento em série (14/12/2026)
+- A rodada pt de 12/12 morreu no chunk `enriquecimento` (40/43), sem mensagem de erro; a VM ficou ociosa e o R não existia mais. Os chunks 1–39 terminaram.
+- Causa provável: GO e KEGG rodavam com `bplapply` (MulticoreParam, fork), e o `gometh`/`gsameth` consulta o GO.db/org.Hs.eg.db (SQLite), que não é seguro em processos criados por fork. Não confirmado pelo `dmesg`.
+- **Mudança:** GO e KEGG passam a rodar **em série** (`map`); o KnowYourCG continua em paralelo (como no `kycg-dmps`, que rodou). Mesmo cálculo e mesmo resultado; só o tempo muda (na v4, em série, levou ~2 h).
+- Retomada sem repetir as etapas anteriores: `05_VM/PARA_VM_v4/retomar_enriquecimento.R` (executa os chunks `setup`, `enriquecimento` e `sessao` do próprio qmd, com `intermediarios/01_matriz_filtrada.rds` e as listas `12_*` já gravadas). Não gera o HTML: para o HTML, é preciso um render completo.

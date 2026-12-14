@@ -980,14 +980,17 @@ listas <- list.files(file.path(out, "tabelas"), pattern = tr("_sitios_CpG(_db20)
             sondas  = list(Sonda),
             .by = c(Lista, Direcao))
 
+# GO e KEGG em série (map): em paralelo (bplapply com fork) a rodada de 12/12/2026 morreu neste chunk sem erro;
+# o gometh consulta o GO.db/org.Hs.eg.db (SQLite), que não é seguro em processos criados por fork. Mesmo resultado, mais lento.
+# O KnowYourCG continua em paralelo, como no chunk kycg-dmps, que rodou sem problema.
 resultados_enr <- listas |>
   filter(Genes >= 10) |>
-  mutate(GO   = BiocParallel::bplapply(sondas, \(s) gometh(s, universo_sondas, collection = "GO", array.type = "EPIC_V2") |>
-                                rownames_to_column("ID"), BPPARAM = paralelo),
-         KEGG = BiocParallel::bplapply(sondas, \(s) gsameth(s, universo_sondas, collection = kegg$idList, array.type = "EPIC_V2") |>
+  mutate(GO   = map(sondas, \(s) gometh(s, universo_sondas, collection = "GO", array.type = "EPIC_V2") |>
+                                rownames_to_column("ID"), .progress = TRUE),
+         KEGG = map(sondas, \(s) gsameth(s, universo_sondas, collection = kegg$idList, array.type = "EPIC_V2") |>
                                 rownames_to_column("ID") |>
                                 left_join(kegg$idTable, by = c("ID" = "PathwayID")) |>
-                                rename(TERM = Description), BPPARAM = paralelo),
+                                rename(TERM = Description), .progress = TRUE),
          KYCG = BiocParallel::bplapply(sondas, \(s) testEnrichment(s, databases = bancos_kycg, universe = universo_sondas,
                                                 platform = "EPICv2", silent = TRUE), BPPARAM = paralelo))
 
@@ -1016,17 +1019,16 @@ go_kegg |>
   filter(FDR < 0.05) |>
   slice_min(FDR, n = 15, with_ties = FALSE, by = c(Lista, Direcao)) |>
   mutate(Arquivo = str_c("13_", Lista, "_", Direcao)) |>
-  group_by(Arquivo) |>
-  group_walk(\(tab, arq) salvar_fig(
-    ggplot(tab, aes(-log10(FDR), reorder(str_trunc(TERM, 60), -FDR), size = DE, colour = Colecao)) + geom_point() +
+  nest(.by = Arquivo) |>
+  pwalk(\(Arquivo, data) salvar_fig(   # pwalk: sem lista com FDR < 0,05, não faz nada (o group_walk dava erro)
+    ggplot(data, aes(-log10(FDR), reorder(str_trunc(TERM, 60), -FDR), size = DE, colour = Colecao)) + geom_point() +
       labs(x = "-log10(FDR)", y = NULL, size = tr("Genes na lista", "Genes in list"), colour = NULL) + theme_minimal(),
-    arq$Arquivo, w = 9, h = 6))
+    Arquivo, w = 9, h = 6))
 resultados_enr |>
   filter(map_lgl(KYCG, \(r) any(r$FDR < 0.05, na.rm = TRUE))) |>
   mutate(Arquivo = str_c("13_kycg_", Lista, "_", Direcao, ".png")) |>
   select(Arquivo, KYCG) |>
-  group_by(Arquivo) |>
-  group_walk(\(tab, arq) ggsave(file.path(out, "figuras", "kycg", arq$Arquivo), KYCG_plotDot(tab$KYCG[[1]]), width = 8, height = 6, dpi = 300))
+  pwalk(\(Arquivo, KYCG) ggsave(file.path(out, "figuras", "kycg", Arquivo), KYCG_plotDot(KYCG), width = 8, height = 6, dpi = 300))
 
 # resumo: nº de termos FDR < 0,05 por lista e coleção
 resumo_enr <- listas |>
