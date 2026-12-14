@@ -5,7 +5,7 @@ O resto da análise é o mesmo; os números devem sair idênticos.
 
 ## 1. Montar a pasta na VM
 Copie **esta pasta inteira** para a VM e coloque nela também o `sdfs_betas.rds`
-(≈1,2 GB; já está na VM, em `~/Documents/Metiloma_PRONON/results/`).
+(≈1,2 GB; já está na VM).
 
 | Arquivo | Para quê |
 |---|---|

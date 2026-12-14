@@ -1,6 +1,6 @@
 # Registro de decisões: pipeline do metiloma (EPICv2, PRONON)
 
-> Versão pública: sem informações individuais de pacientes. A versão completa fica só com a equipe do projeto.
+> Versão pública: sem informações individuais de pacientes e com caminhos genéricos (`dados/`). A versão completa fica só com a equipe do projeto.
 
 Este arquivo registra **o que foi decidido e por quê**, para que tese, artigo, guia e código digam a mesma coisa.
 Ao mudar qualquer item, atualize a data e o motivo aqui **e** no `analise_metiloma.qmd`.
@@ -178,7 +178,7 @@ Na pasta da VM: `Rscript retomar_caracterizacao_v3.R` (usa `intermediarios/01_ma
 ## Reorganização da pasta PRONON (03/12/2026)
 - Estrutura nova: 00_LEIA-ME … 07_Referencias + _versoes_anteriores. Somente movimentações; o log fica em `PRONON/00_LEIA-ME/log_reorganizacao_03-12-2026.tsv`.
 - "Metiloma - SMD" → `03_Metiloma` (estrutura interna mantida; os caminhos relativos do qmd continuam valendo). "MAF - PAINEL SEQUENCIAMENTO [MARIA]" → `04_Painel_NGS_MAF`.
-- Banco clínico oficial → `02_Dados_clinicos/Banco_Atualizado_REDCAP_19112026.xlsx`. Caminhos atualizados em graficos_maf.R, revisao_variantes.R, 00_montar_pdata_PT.R e 02_tabelas_descritivas.R. As saídas do MAF agora vão para resultados_original_19-11-2026/ ou resultados_VAF2_alt10_03-12-2026/.
+- Banco clínico oficial → `dados/banco_clinico.xlsx`. Caminhos atualizados em graficos_maf.R, revisao_variantes.R, 00_montar_pdata_PT.R e 02_tabelas_descritivas.R. As saídas do MAF agora vão para resultados_original_19-11-2026/ ou resultados_VAF2_alt10_03-12-2026/.
 - Pendente: organização interna de Analise_R depois da rodada v4.
 
 ## Painel NGS: variantes de splicing (03/12/2026)
@@ -211,7 +211,7 @@ Na pasta da VM: `Rscript retomar_caracterizacao_v3.R` (usa `intermediarios/01_ma
 
 ## Organização da pasta 03_Metiloma (03/12/2026)
 - Estrutura: `01_dados`, `02_reanalise_clinica`, `03_analise_metiloma` (este arquivo, o qmd, anotação, KEGG, cruzamento NGS), `04_resultados`, `05_VM`, `_versoes_anteriores`. A pasta `Analise_R` (com `pipeline_final` e `RE-ANALISE_...`) deixou de existir. Log em `PRONON/00_LEIA-ME/log_reorganizacao_03-12-2026.tsv`.
-- Parâmetros do qmd: `rds` e `pdata` em `../01_dados/`, `kegg` na própria pasta (cópia da que está em `05_VM`), `maf` em `../../04_Painel_NGS_MAF/cohort.maf`. Caminhos atualizados também em `00_montar_pdata_PT.R`, `02_tabelas_descritivas.R`, `mutacoes_x_clusters.R` e `04_Painel_NGS_MAF/revisao_variantes.R`.
+- Parâmetros do qmd: `rds` e `pdata` em `dados/`, `kegg` na própria pasta (cópia da que está em `05_VM`), `maf` em `dados/cohort.maf`. Caminhos atualizados também em `00_montar_pdata_PT.R`, `02_tabelas_descritivas.R`, `mutacoes_x_clusters.R` e `04_Painel_NGS_MAF/revisao_variantes.R`.
 - Antes, a pesquisadora apagou as versões antigas (pacote de 19/11, PARA_VM v3, enriquecimento_drive, relatórios .docx e `Analise_R/pdata_pronon.csv`). Por isso o `00_montar_pdata_PT.R` passou a ler barcode, chip e posição de `01_dados/pdata_pronon_atualizado.csv`. Testado: gera o mesmo pdata, só com as linhas em outra ordem; o arquivo usado na análise não mudou. O `01_reanalise_clinica_PT.R` (clusters de 19/11) dependia do arquivo apagado e foi para `_versoes_anteriores`: está substituído pelo qmd v4.
 - Testado: o cruzamento mutações × clusters dá a mesma tabela; todos os arquivos dos parâmetros do qmd existem nos caminhos novos.
 

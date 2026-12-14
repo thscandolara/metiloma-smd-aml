@@ -1,8 +1,8 @@
 params <-
-list(idioma = "pt", rds = "../01_dados/sdfs_betas.rds", pdata = "../01_dados/pdata_pronon_REDCap_PT.csv", 
-    idat_dir = "~/Documents/Metiloma_PRONON/arquivos_idats", 
+list(idioma = "pt", rds = "dados/sdfs_betas.rds", pdata = "dados/pdata.csv", 
+    idat_dir = "dados/idats", 
     kegg = "kegg_hsa_2026-11-29.rds", regioes = "anotacao_regioes/anotacao_regiao_EPICv2_GENCODEv49_zenodo_v3.0.rds", 
-    maf = "../../04_Painel_NGS_MAF/cohort.maf")
+    maf = "dados/cohort.maf")
 
 ## ----setup--------------------------------------------------------------------
 suppressPackageStartupMessages({

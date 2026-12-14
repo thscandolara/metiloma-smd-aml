@@ -11,7 +11,7 @@
 invisible(Sys.setlocale("LC_ALL", "en_US.UTF-8"))
 suppressMessages({ library(readxl); library(openxlsx) })
 
-xlsx <- "../dados/Banco_Atualizado_REDCAP_19112026.xlsx"   # ajuste para o caminho local do banco clínico (não versionado)
+xlsx <- "../dados/banco_clinico.xlsx"   # ajuste para o caminho local do banco clínico (não versionado)
 tmp  <- tempfile(fileext = ".xlsx"); file.copy(xlsx, tmp)   # readxl falha com acento no caminho
 red  <- as.data.frame(read_excel(tmp))
 

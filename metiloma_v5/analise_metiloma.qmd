@@ -16,12 +16,12 @@ execute:
   message: false
 params:
   idioma: "pt"                         # "pt" = tese (português) | "en" = artigo (inglês)
-  rds: "../01_dados/sdfs_betas.rds"
-  pdata: "../01_dados/pdata_pronon_REDCap_PT.csv"
-  idat_dir: "~/Documents/Metiloma_PRONON/arquivos_idats"   # IDATs: QC do sesame (dados brutos) e, se o .rds não existir, o pré-processamento
+  rds: "dados/sdfs_betas.rds"
+  pdata: "dados/pdata.csv"
+  idat_dir: "dados/idats"   # IDATs: QC do sesame (dados brutos) e, se o .rds não existir, o pré-processamento
   kegg: "kegg_hsa_2026-11-29.rds"   # KEGG salvo em 29/11/2026
   regioes: "anotacao_regioes/anotacao_regiao_EPICv2_GENCODEv49_zenodo_v3.0.rds"   # região gênica, Mallabar-Rimmer et al. (Zenodo v3.0, GENCODE v49)
-  maf: "../../04_Painel_NGS_MAF/cohort.maf"   # painel NGS (mesmos pacientes, ligados pelo ID_REDCAP)
+  maf: "dados/cohort.maf"   # painel NGS (mesmos pacientes, ligados pelo ID_REDCAP)
 ---
 
 ## Sobre este pipeline / About this pipeline

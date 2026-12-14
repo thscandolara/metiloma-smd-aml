@@ -30,9 +30,9 @@ cores_ipssm <- c("Muito baixo" = "#1A9850", "Baixo" = "#91CF60", "Moderado baixo
 
 
 ## ----dados-clinicos-----------------------------------------------------------
-# o readxl falha em caminhos do OneDrive com acento, por isso lê de uma cópia temporária
+# o readxl falha em caminhos com acento, por isso lê de uma cópia temporária
 copia <- tempfile(fileext = ".xlsx")
-file.copy("../02_Dados_clinicos/Banco_Atualizado_REDCAP_19112026.xlsx", copia)
+file.copy("dados/banco_clinico.xlsx", copia)
 
 clin <- read_excel(copia) |>
   filter(NGS == "Sim") |>

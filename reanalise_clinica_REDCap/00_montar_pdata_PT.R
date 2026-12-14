@@ -1,13 +1,13 @@
 # ============================================================
 # Monta o pdata do metiloma em PORTUGUÊS a partir do banco conferido no REDCap
-# (Banco_Atualizado_REDCAP_19112026.xlsx). Chip/posição/barcode vêm do pdata original.
+# (banco_clinico.xlsx). Chip/posição/barcode vêm do pdata original.
 # Uso: Rscript 00_montar_pdata_PT.R      (rodar de dentro desta pasta)
 # Saída: pdata_pronon_REDCap_PT.csv
 # ============================================================
 suppressMessages(library(readxl))
 invisible(Sys.setlocale("LC_ALL", "en_US.UTF-8"))   # acentos corretos no CSV
 
-xlsx  <- "../dados/Banco_Atualizado_REDCAP_19112026.xlsx"   # ajuste para o caminho local do banco clínico (não versionado)
+xlsx  <- "../dados/banco_clinico.xlsx"   # ajuste para o caminho local do banco clínico (não versionado)
 tmp   <- tempfile(fileext = ".xlsx"); file.copy(xlsx, tmp)   # readxl falha com acentos no caminho
 red   <- as.data.frame(read_excel(tmp))
 red   <- red[red$Methylation_Array == "Sim" & !is.na(red$ID_DILUICAO), ]

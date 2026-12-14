@@ -1,6 +1,6 @@
 # Gráficos do painel NGS (cohort.maf) — coorte de 93 pacientes, 10 genes do painel
 # Tumor_Sample_Barcode do MAF = ID_REDCAP do banco conferido no REDCap
-#   (Banco_Atualizado_REDCAP_19112026.xlsx)
+#   (banco_clinico.xlsx)
 # Filtro: só os 10 genes do painel (Tabela Suplementar 1). Variantes codificantes +
 #         sítio de splicing entram nas análises; Intron, Splice_Region e 5'Flank
 #         ficam como "silenciosas" e não entram.
@@ -62,9 +62,9 @@ grupo_risco <- function(ipssm) {
   factor(g, levels = c("SMD baixo risco", "SMD alto risco", "LMA-s"))
 }
 
-# readxl falha em caminhos do OneDrive com acento: lê de uma cópia temporária
+# readxl falha em caminhos com acento: lê de uma cópia temporária
 xlsx_tmp <- tempfile(fileext = ".xlsx")
-file.copy("Banco_Atualizado_REDCAP_19112026.xlsx", xlsx_tmp)
+file.copy("banco_clinico.xlsx", xlsx_tmp)
 ipssm_pt <- c("Very Low" = "Muito baixo", "Low" = "Baixo", "Moderate Low" = "Moderado baixo",
               "Moderate High" = "Moderado alto", "High" = "Alto", "Very High" = "Muito alto", "LMA" = "LMA-s")
 aus_pres <- function(x) dplyr::case_when(grepl("^Aus", x) ~ "Ausente", grepl("^Pres", x) ~ "Presente",

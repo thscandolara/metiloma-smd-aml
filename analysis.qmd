@@ -41,7 +41,7 @@ library(EpiDISH)
 
 
 # --- Caminhos (AJUSTE para o seu servidor). Nunca use setwd() em .qmd. ---
-idat_dir   <- "~/Documents/Metiloma_PRONON/arquivos_idats"
+idat_dir   <- "dados/idats"
 pdata_path <- file.path(idat_dir, "pdata_pronon.csv")
 
 # --- Pastas de saída (boas práticas de bioinformática) ---
