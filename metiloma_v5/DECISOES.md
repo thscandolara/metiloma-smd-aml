@@ -244,10 +244,10 @@ Na pasta da VM: `Rscript retomar_caracterizacao_v3.R` (usa `intermediarios/01_ma
 - Pasta `results/` (14/12/2026): o setup sempre a cria, mas ela só seria usada se o `sdfs_betas.rds` não existisse (e salvaria em `results/`, não em `params$rds`). Decisão da pesquisadora: deixar como está.
 
 ## Painel NGS: versão oficial (14/12/2026)
-- O `analise_painel_ngs.qmd` de 03/12 foi perdido no OneDrive (dez/2026) e **reconstruído em 08/12** a partir deste arquivo, do `graficos_maf.R` e do `cohort.maf`. **Decisão da pesquisadora: a versão reconstruída é a oficial e a única mantida**; a de 03/12 (recuperada do histórico) foi para a Lixeira.
+- O `analise_painel_ngs.qmd` de 03/12 foi perdido (dez/2026) e **reconstruído em 08/12** a partir deste arquivo, do `graficos_maf.R` e do `cohort.maf`. **Decisão da pesquisadora: a versão reconstruída é a oficial e a única mantida**; a de 03/12 (recuperada do histórico) foi para a Lixeira.
 - Mesmos critérios de 03/12 (10 genes; codificantes + Splice_Site; VAF ≥ 2% e ≥ 10 leituras alternativas; denominador 93). Conferido tabela por tabela contra a versão de 03/12: **mesmos números** em Fisher (3 grupos e SMD × LMA-s), frequência por gene e grupo, hotspots, mafCompare, oncodrive, enriquecimento clínico e resumos do maftools (só muda a ordem de linhas/colunas em algumas).
 - Diferenças só de apresentação:
   - lollipops: `F05-lollipop-*` e `F06-lollipop-smd-vs-lma-*` (antes `L-*` e `L2-*`);
   - `T_TET2_N312D_sinalizada.csv`: lista as variantes (antes resumia por paciente);
   - `T_mutacoes_por_paciente.csv`: traz mais estatísticas (dp, quartis, genes mutados).
-- Local: `04_Painel_NGS_MAF/` (qmd, R, HTML, `resultados_painel_ngs/`); cópia fora do OneDrive em `~/Documents/Backup_painel_NGS_14-12/`; código no GitHub (`painel_ngs/`).
+- Local: `04_Painel_NGS_MAF/` (qmd, R, HTML, `resultados_painel_ngs/`); cópia de segurança fora da pasta sincronizada; código no GitHub (`painel_ngs/`).
